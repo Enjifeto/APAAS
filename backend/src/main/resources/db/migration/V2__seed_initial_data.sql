@@ -1,3 +1,5 @@
+-- Migrated from legacy database/seed-data/initial_data.sql
+
 INSERT INTO roles (role_name)
 VALUES
     ('farmer'),

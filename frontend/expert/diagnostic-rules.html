@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic Rules | APAAS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="../dashboard/overview.html" class="logo">APAAS</a>
+            <p class="sidebar-label">EXPERT WORKSPACE</p>
+            <nav>
+                <a href="agricultural-knowledge.html">Agricultural Knowledge</a>
+                <a class="active" href="diagnostic-rules.html">Diagnostic Rules</a>
+                <a href="knowledge-sources.html">Knowledge Sources</a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Diagnostic Rules</h1>
+                    <p>Define conditions used by the rule-based analysis engine.</p>
+                </div>
+            </header>
+
+            <section class="page">
+                <section class="content-card">
+                    <h2>Create Diagnostic Rule</h2>
+
+                    <form id="ruleForm">
+                        <label for="ruleName">Rule Name</label>
+                        <input type="text" id="ruleName" required>
+
+                        <label for="ruleProblem">Associated Problem</label>
+                        <input type="text" id="ruleProblem" required>
+
+                        <label for="ruleCrop">Applicable Crop</label>
+                        <input type="text" id="ruleCrop" required>
+
+                        <label for="ruleDescription">Rule Description</label>
+                        <textarea id="ruleDescription" rows="4" required></textarea>
+
+                        <label for="ruleWeight">Rule Weight</label>
+                        <input type="number" id="ruleWeight" min="0" max="100" step="1" required>
+
+                        <button type="submit" class="btn btn-primary">
+                            Save Rule
+                        </button>
+                    </form>
+
+                    <p id="ruleStatus" role="status"></p>
+                </section>
+
+                <section class="content-card">
+                    <h2>Existing Rules</h2>
+                    <div id="ruleList">
+                        <p>No rules loaded.</p>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

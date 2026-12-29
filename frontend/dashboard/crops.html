@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Management | APAAS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="overview.html" class="logo">APAAS</a>
+            <p class="sidebar-label">WORKSPACE</p>
+            <nav>
+                <a href="overview.html">Dashboard</a>
+                <a href="farms.html">Farms</a>
+                <a class="active" href="crops.html">Crops</a>
+                <a href="observations.html">Observations</a>
+                <a href="diagnosis.html">Diagnosis</a>
+                <a href="recommendations.html">Recommendations</a>
+            </nav>
+            <a class="sidebar-bottom" href="../public/index.html">Back to Website</a>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Crop Management</h1>
+                    <p>Manage crops and their planting information.</p>
+                </div>
+            </header>
+
+            <section class="page">
+                <section class="content-card">
+                    <h2>Register Planting Cycle</h2>
+
+                    <form id="cropForm" class="form-grid">
+                        <div>
+                            <label for="farmSelect">Farm</label>
+                            <select id="farmSelect" name="farmId" required>
+                                <option value="">Select Farm</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="fieldName">Field Name</label>
+                            <input type="text" id="fieldName" name="fieldName" required>
+                        </div>
+
+                        <div>
+                            <label for="cropName">Crop</label>
+                            <select id="cropName" name="cropName" required>
+                                <option value="">Select Crop</option>
+                                <option value="Tomato">Tomato</option>
+                                <option value="Maize">Maize</option>
+                                <option value="Wheat">Wheat</option>
+                                <option value="Potato">Potato</option>
+                                <option value="Onion">Onion</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="variety">Variety</label>
+                            <input type="text" id="variety" name="variety">
+                        </div>
+
+                        <div>
+                            <label for="plantingDate">Planting Date</label>
+                            <input type="date" id="plantingDate" name="plantingDate" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Save Planting Cycle
+                        </button>
+                    </form>
+
+                    <p id="cropStatus" role="status"></p>
+                </section>
+
+                <section class="content-card">
+                    <h2>Registered Crops</h2>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Farm</th>
+                                    <th>Field</th>
+                                    <th>Crop</th>
+                                    <th>Variety</th>
+                                    <th>Planting Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cropTableBody">
+                                <tr>
+                                    <td colspan="5">No crops registered yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/crops.js"></script>
+</body>
+
+</html>

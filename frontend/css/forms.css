@@ -1,0 +1,243 @@
+/*
+=========================================================
+File: frontend/css/forms.css
+Project: APAAS
+Purpose: Form components and authentication design
+=========================================================
+*/
+
+
+/* =====================================================
+   1. GENERAL FORM LAYOUT
+===================================================== */
+
+form {
+    width: 100%;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-grid > div {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =====================================================
+   2. LABELS
+===================================================== */
+
+label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =====================================================
+   3. INPUTS AND SELECTS
+===================================================== */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    color: var(--text-primary);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.9rem;
+
+    outline: none;
+    transition: var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(71, 123, 87, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-light);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    accent-color: var(--primary-light);
+}
+
+
+/* =====================================================
+   4. FORM SPACING
+===================================================== */
+
+form > label {
+    margin-top: 18px;
+}
+
+form > input,
+form > select,
+form > textarea {
+    margin-bottom: 10px;
+}
+
+form .btn {
+    margin-top: 20px;
+}
+
+
+/* =====================================================
+   5. FORM CARD
+===================================================== */
+
+.form-card {
+    padding: 30px;
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   6. AUTHENTICATION PAGE
+===================================================== */
+
+.auth-wrap {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #EAF1E9,
+            #F6F8F4
+        );
+}
+
+.auth-card {
+    width: min(450px, 100%);
+
+    padding: 40px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-card .logo {
+    display: inline-block;
+    margin-bottom: 30px;
+
+    color: var(--primary);
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.auth-card h1 {
+    margin-bottom: 10px;
+    font-size: 1.7rem;
+}
+
+.auth-card > p {
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+
+.auth-card form {
+    margin-bottom: 20px;
+}
+
+.auth-card form label {
+    margin-top: 16px;
+}
+
+.auth-card form button {
+    margin-top: 25px;
+}
+
+.auth-card > a:last-child {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 0.85rem;
+}
+
+
+/* =====================================================
+   7. CONTACT FORM
+===================================================== */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+
+/* =====================================================
+   8. VALIDATION
+===================================================== */
+
+input:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+    border-color: var(--danger);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   9. FORM FIELD GROUPS
+===================================================== */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}

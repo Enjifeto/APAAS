@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | APAAS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="overview.html" class="logo">APAAS</a>
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav>
+                <a class="active" href="overview.html">Dashboard</a>
+                <a href="farms.html">Farms</a>
+                <a href="crops.html">Crops</a>
+                <a href="observations.html">Observations</a>
+                <a href="diagnosis.html">Diagnosis</a>
+                <a href="recommendations.html">Recommendations</a>
+            </nav>
+
+            <a class="sidebar-bottom" href="../public/index.html">Back to Website</a>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Overview of your agricultural activities.</p>
+                </div>
+                <div class="user-info">My Account</div>
+            </header>
+
+            <section class="page">
+                <div class="welcome-card">
+                    <h2>Welcome to APAAS</h2>
+                    <p>
+                        Manage your farms, monitor crops, record observations,
+                        and review diagnostic results.
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span>Total Farms</span>
+                        <h2 id="farmCount">0</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Registered Fields</span>
+                        <h2 id="fieldCount">0</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Active Crops</span>
+                        <h2 id="cropCount">0</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Observations</span>
+                        <h2 id="observationCount">0</h2>
+                    </article>
+                </div>
+
+                <section class="content-card">
+                    <h2>Quick Actions</h2>
+                    <div class="quick-actions">
+                        <a href="farms.html" class="action-card">Manage Farms</a>
+                        <a href="crops.html" class="action-card">Manage Crops</a>
+                        <a href="observations.html" class="action-card">Record Observation</a>
+                        <a href="diagnosis.html" class="action-card">View Diagnosis</a>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

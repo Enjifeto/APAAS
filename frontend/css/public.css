@@ -1,0 +1,286 @@
+/*
+=========================================================
+File: frontend/css/public.css
+Project: APAAS
+Purpose: Public website design
+=========================================================
+*/
+
+
+/* =====================================================
+   1. WEBSITE HEADER
+===================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+
+    min-height: 82px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 5%;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-header .logo {
+    color: var(--primary);
+
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   2. NAVIGATION
+===================================================== */
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.site-nav a {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--primary-light);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* =====================================================
+   3. HERO SECTION
+===================================================== */
+
+.hero {
+    min-height: 600px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 90px 8%;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(23, 63, 53, 0.96),
+            rgba(23, 63, 53, 0.75)
+        ),
+        url("../assets/images/agriculture-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.hero .eyebrow {
+    color: var(--secondary);
+}
+
+.hero h1 {
+    margin: 20px 0;
+
+    color: white;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.15;
+}
+
+.hero p {
+    max-width: 600px;
+
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.05rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+.hero .btn-outline {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.hero .btn-outline:hover {
+    color: var(--primary);
+    background: white;
+}
+
+
+/* =====================================================
+   4. PAGE BANNER
+===================================================== */
+
+.page-banner {
+    padding: 90px 8%;
+
+    text-align: center;
+
+    background: var(--primary-soft);
+}
+
+.page-banner h1 {
+    margin: 15px 0;
+    color: var(--primary);
+    font-size: 2.8rem;
+}
+
+.page-banner p {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   5. ABOUT PAGE
+===================================================== */
+
+.content-section {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.content-section h2 {
+    margin-top: 35px;
+    margin-bottom: 12px;
+}
+
+.content-section p {
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   6. HOW IT WORKS
+===================================================== */
+
+.workflow {
+    max-width: 900px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.workflow-step {
+    position: relative;
+
+    padding: 25px 30px 25px 90px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.step-number {
+    position: absolute;
+    top: 24px;
+    left: 25px;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    background: var(--primary);
+
+    border-radius: 50%;
+
+    font-weight: 700;
+}
+
+.workflow-step h3 {
+    margin-bottom: 8px;
+}
+
+
+/* =====================================================
+   7. KNOWLEDGE CENTER
+===================================================== */
+
+.knowledge-grid .feature-card {
+    min-height: 190px;
+}
+
+
+/* =====================================================
+   8. CALL TO ACTION
+===================================================== */
+
+.cta-section {
+    padding: 70px 25px;
+
+    text-align: center;
+
+    background: var(--primary-soft);
+}
+
+.cta-section h2 {
+    margin-bottom: 15px;
+}
+
+.cta-section p {
+    margin-bottom: 25px;
+}
+
+
+/* =====================================================
+   9. CONTACT PAGE
+===================================================== */
+
+.contact-layout > div:first-child {
+    padding: 25px 0;
+}
+
+.contact-layout h2 {
+    margin-bottom: 15px;
+}
+
+
+/* =====================================================
+   10. MOBILE MENU BUTTON
+===================================================== */
+
+.menu-toggle {
+    display: none;
+
+    padding: 8px 12px;
+
+    color: white;
+    background: var(--primary);
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-size: 1.2rem;
+}

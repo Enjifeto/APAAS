@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendations | APAAS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="overview.html" class="logo">APAAS</a>
+            <p class="sidebar-label">WORKSPACE</p>
+            <nav>
+                <a href="overview.html">Dashboard</a>
+                <a href="farms.html">Farms</a>
+                <a href="crops.html">Crops</a>
+                <a href="observations.html">Observations</a>
+                <a href="diagnosis.html">Diagnosis</a>
+                <a class="active" href="recommendations.html">Recommendations</a>
+            </nav>
+            <a class="sidebar-bottom" href="../public/index.html">Back to Website</a>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Recommendations</h1>
+                    <p>Review suggested actions for possible crop problems.</p>
+                </div>
+            </header>
+
+            <section class="page">
+                <section class="content-card">
+                    <h2>Available Recommendations</h2>
+
+                    <div id="recommendationList">
+                        <p>
+                            Recommendations will appear here after the backend
+                            retrieves them from the agricultural knowledge database.
+                        </p>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

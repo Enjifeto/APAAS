@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observations | APAAS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="overview.html" class="logo">APAAS</a>
+            <p class="sidebar-label">WORKSPACE</p>
+            <nav>
+                <a href="overview.html">Dashboard</a>
+                <a href="farms.html">Farms</a>
+                <a href="crops.html">Crops</a>
+                <a class="active" href="observations.html">Observations</a>
+                <a href="diagnosis.html">Diagnosis</a>
+                <a href="recommendations.html">Recommendations</a>
+            </nav>
+            <a class="sidebar-bottom" href="../public/index.html">Back to Website</a>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Crop Observations</h1>
+                    <p>Record symptoms and environmental conditions.</p>
+                </div>
+            </header>
+
+            <section class="page">
+                <section class="content-card">
+                    <h2>New Observation</h2>
+
+                    <form id="observationForm">
+                        <div class="form-grid">
+                            <div>
+                                <label for="observationCrop">Crop</label>
+                                <select id="observationCrop" name="crop" required>
+                                    <option value="">Select Crop</option>
+                                    <option value="Tomato">Tomato</option>
+                                    <option value="Maize">Maize</option>
+                                    <option value="Wheat">Wheat</option>
+                                    <option value="Potato">Potato</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="growth">Growth Condition</label>
+                                <select id="growth" name="growth" required>
+                                    <option value="">Select Condition</option>
+                                    <option value="Normal">Normal</option>
+                                    <option value="Slow">Slow</option>
+                                    <option value="Stunted">Stunted</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="soil">Soil Moisture</label>
+                                <select id="soil" name="soil" required>
+                                    <option value="">Select Soil Condition</option>
+                                    <option value="Dry">Dry</option>
+                                    <option value="Moderate">Moderate</option>
+                                    <option value="Wet">Wet</option>
+                                    <option value="Very wet">Very wet</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="humidity">Humidity</label>
+                                <select id="humidity" name="humidity" required>
+                                    <option value="">Select Humidity</option>
+                                    <option value="Low">Low</option>
+                                    <option value="Moderate">Moderate</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <fieldset class="symptom-group">
+                            <legend>Observed Symptoms</legend>
+
+                            <label>
+                                <input type="checkbox" name="symptoms" value="Yellow leaves">
+                                Yellow leaves
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="symptoms" value="Leaf spots">
+                                Leaf spots
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="symptoms" value="Wilting">
+                                Wilting
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="symptoms" value="Slow growth">
+                                Slow growth
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="symptoms" value="Root damage">
+                                Root damage
+                            </label>
+                        </fieldset>
+
+                        <label for="observationNotes">Additional Notes</label>
+                        <textarea id="observationNotes" name="notes" rows="4"></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            Submit Observation
+                        </button>
+                    </form>
+
+                    <p id="observationStatus" role="status"></p>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/observations.js"></script>
+</body>
+
+</html>

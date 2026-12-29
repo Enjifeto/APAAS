@@ -1,14 +1,66 @@
-# Starts a lightweight local static server for frontend/apaas-web
+
+# ============================================
+# APAAS - Frontend Runner
+# File: scripts/run-frontend.ps1
+# ============================================
+
 $ErrorActionPreference = "Stop"
-$frontendDir = Join-Path $PSScriptRoot "..\frontend\apaas-web"
-$port = 5500
 
-Write-Host "Serving APAAS frontend from: $frontendDir"
-Write-Host "Open http://127.0.0.1:$port/index.html in your browser."
+Write-Host ""
+Write-Host "======================================" -ForegroundColor Green
+Write-Host "       APAAS FRONTEND STARTER" -ForegroundColor Green
+Write-Host "======================================" -ForegroundColor Green
+Write-Host ""
 
-if (Get-Command python -ErrorAction SilentlyContinue) {
-    Set-Location $frontendDir
-    python -m http.server $port --bind 127.0.0.1
-} else {
-    Write-Host "Python not found on PATH. Open $frontendDir\index.html directly or use VS Code Live Server."
+# Get APAAS project root
+$ProjectRoot = Split-Path -Parent $PSScriptRoot
+$FrontendPath = Join-Path $ProjectRoot "frontend"
+$PublicPath = Join-Path $FrontendPath "public"
+
+# Check frontend directory
+if (-not (Test-Path $FrontendPath)) {
+    Write-Host "ERROR: Frontend directory not found." -ForegroundColor Red
+    exit 1
 }
+
+# Check public homepage
+if (-not (Test-Path (Join-Path $PublicPath "index.html"))) {
+    Write-Host "ERROR: frontend/public/index.html not found." -ForegroundColor Red
+    exit 1
+}
+
+# Check Python
+$PythonCommand = Get-Command python -ErrorAction SilentlyContinue
+
+if (-not $PythonCommand) {
+    $PythonCommand = Get-Command py -ErrorAction SilentlyContinue
+}
+
+if (-not $PythonCommand) {
+    Write-Host "ERROR: Python is not installed or not in PATH." -ForegroundColor Red
+    Write-Host "Install Python or use VS Code Live Server." -ForegroundColor Yellow
+    exit 1
+}
+
+# Set frontend server port
+$Port = 5500
+
+Write-Host "Frontend directory: $FrontendPath" -ForegroundColor Cyan
+Write-Host "Starting frontend server..." -ForegroundColor Green
+Write-Host ""
+Write-Host "Open your browser at:" -ForegroundColor Yellow
+Write-Host "http://localhost:$Port/public/" -ForegroundColor Cyan
+Write-Host ""
+Write-Host "Press CTRL + C to stop the server." -ForegroundColor Yellow
+Write-Host ""
+
+# Start server from project root
+Set-Location $ProjectRoot
+
+if ($PythonCommand.Name -eq "py.exe" -or $PythonCommand.Name -eq "py") {
+    & py -m http.server $Port --bind 127.0.0.1
+}
+else {
+    & python -m http.server $Port --bind 127.0.0.1
+}
+

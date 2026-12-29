@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="APAAS agricultural problem analysis and advisory dashboard">
+  <meta name="theme-color" content="#173f35">
+  <title>APAAS | Agricultural Advisory</title>
+  <link rel="icon" href="assets/icons/apaas-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <div class="public-site" id="publicSite">
+    <header class="site-header">
+      <a class="site-brand" href="#home" data-public="home" aria-label="APAAS home">
+        <span class="site-brand-mark">♧</span>
+        <span><b>APAAS</b><small>AGRICULTURAL ADVISORY</small></span>
+      </a>
+      <button class="site-menu-toggle" id="siteMenuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <a href="#home" data-public="home" class="public-link active">Home</a>
+        <a href="#about" data-public="about" class="public-link">About</a>
+        <a href="#how-it-works" data-public="how-it-works" class="public-link">How it works</a>
+        <a href="#knowledge" data-public="knowledge" class="public-link">Knowledge center</a>
+        <a href="#contact" data-public="contact" class="public-link">Contact</a>
+      </nav>
+      <div class="site-actions">
+        <button class="site-login" data-public="login">Log in</button>
+        <button class="site-cta" data-public="register">Get started <span>→</span></button>
+      </div>
+    </header>
+
+    <main class="public-main">
+      <section class="public-page active" data-public-page="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">PRACTICAL AGRICULTURAL DECISION SUPPORT</p>
+            <h1>Understand crop problems.<br><em>Make informed decisions.</em></h1>
+            <p class="hero-lead">APAAS helps organize field observations and compare crop symptoms and growing conditions with predefined agricultural knowledge and rules.</p>
+            <div class="hero-actions">
+              <button class="site-cta large" data-public="register">Get started <span>→</span></button>
+              <button class="site-outline large" data-public="how-it-works">Explore how it works</button>
+            </div>
+            <div class="hero-proof"><span>✓ Structured field records</span><span>✓ Explainable rule-based matching</span></div>
+          </div>
+          <div class="hero-visual" aria-label="Illustration of crop monitoring and agricultural records">
+            <div class="visual-sun"></div><div class="visual-hill hill-back"></div><div class="visual-hill hill-front"></div>
+            <div class="visual-card visual-card-top"><span class="visual-dot"></span><div><b>Field observation</b><small>Tomato · Vegetative stage</small></div><strong>Saved</strong></div>
+            <div class="plant plant-one"><i></i><i></i><i></i><b></b></div>
+            <div class="plant plant-two"><i></i><i></i><i></i><b></b></div>
+            <div class="visual-card visual-card-bottom"><small>RULE MATCH SUMMARY</small><b>Possible problem matches</b><div class="visual-meter"><i></i></div><span>Illustrative demonstration</span></div>
+          </div>
+        </div>
+
+        <div class="trust-strip"><span>DESIGNED FOR PRACTICAL FIELD WORK</span><b>Observe clearly</b><b>Compare consistently</b><b>Review recommendations</b></div>
+
+        <section class="public-section">
+          <div class="section-intro"><p class="eyebrow">WHAT APAAS PROVIDES</p><h2>From field observation<br>to informed next steps.</h2><p>Keep important crop information organized and make diagnostic reasoning easier to review.</p></div>
+          <div class="feature-grid">
+            <article class="feature-card"><span class="feature-icon">⌂</span><h3>Farm & crop records</h3><p>Organize farms, fields, crop varieties and planting cycles in one workspace.</p><a href="#how-it-works" data-public="how-it-works">Explore the workflow →</a></article>
+            <article class="feature-card"><span class="feature-icon">◎</span><h3>Structured observations</h3><p>Record visible symptoms, growth conditions and environmental measurements.</p><a href="#how-it-works" data-public="how-it-works">See how it works →</a></article>
+            <article class="feature-card"><span class="feature-icon">⌕</span><h3>Rule-based analysis</h3><p>Compare observations with predefined agricultural rules and review possible matches.</p><a href="#about" data-public="about">About the approach →</a></article>
+          </div>
+        </section>
+
+        <section class="home-cta">
+          <div><p class="eyebrow">START WITH BETTER FIELD RECORDS</p><h2>Bring your agricultural information together.</h2><p>Explore the APAAS workspace using the demonstration interface.</p></div>
+          <button class="site-cta large" data-open-workspace>Open demo workspace →</button>
+        </section>
+      </section>
+
+      <section class="public-page" data-public-page="about">
+        <div class="page-banner"><p class="eyebrow">ABOUT APAAS</p><h1>A structured approach to<br><em>agricultural problem analysis.</em></h1><p>APAAS is designed to help users document crop conditions, examine possible problems and access organized recommendations based on predefined agricultural knowledge.</p></div>
+        <div class="public-section about-grid">
+          <div><p class="eyebrow">OUR PURPOSE</p><h2>Make agricultural information easier to use.</h2></div>
+          <div><p>Crop problems can have multiple possible causes. A useful advisory process starts with accurate observations: the crop, its growth stage, visible symptoms, soil conditions and other relevant environmental measurements.</p><p>APAAS brings these details into a structured workflow and applies transparent rules to identify possible matches. It is intended to support assessment, not replace field expertise or laboratory confirmation.</p></div>
+        </div>
+        <div class="principle-grid">
+          <article><span>01</span><h3>Record the evidence</h3><p>Capture observations and measurements without guessing missing values.</p></article>
+          <article><span>02</span><h3>Apply defined rules</h3><p>Compare recorded conditions with an agricultural rule set maintained by authorized users.</p></article>
+          <article><span>03</span><h3>Explain the results</h3><p>Show possible matches, supporting conditions and practical recommendations.</p></article>
+        </div>
+        <div class="notice public-notice"><b>i</b><p><strong>Important:</strong> APAAS uses predefined rules and matching logic. It does not use artificial intelligence or machine learning. A match score represents rule alignment, not the probability that a crop has a disease.</p></div>
+      </section>
+
+      <section class="public-page" data-public-page="how-it-works">
+        <div class="page-banner compact"><p class="eyebrow">HOW IT WORKS</p><h1>A clear workflow, from field<br><em>to advisory result.</em></h1><p>Each step adds context so that possible problem matches can be reviewed more meaningfully.</p></div>
+        <div class="workflow">
+          <article><span>1</span><div><h3>Set up your farm and fields</h3><p>Register agricultural locations and organize fields where crops are cultivated.</p></div></article>
+          <article><span>2</span><div><h3>Register crop information</h3><p>Select crops, varieties, planting cycles and growth stages.</p></div></article>
+          <article><span>3</span><div><h3>Record field observations</h3><p>Choose observed symptoms and enter available environmental or soil measurements.</p></div></article>
+          <article><span>4</span><div><h3>Evaluate predefined rules</h3><p>The Java-based rule engine compares the observation with configured conditions and calculates match scores.</p></div></article>
+          <article><span>5</span><div><h3>Review possible matches</h3><p>Examine ranked results, matched conditions, missing evidence and suggested actions.</p></div></article>
+        </div>
+        <div class="public-section split-callout"><div><p class="eyebrow">TRANSPARENT BY DESIGN</p><h2>Understand why a result appears.</h2><p>Results should show which conditions matched and which did not. This makes the advisory process easier to inspect and improve.</p></div><div class="mini-result"><small>EXAMPLE ONLY</small><b>Excessive watering</b><strong>85% <small>match score</small></strong><div class="visual-meter"><i></i></div><p>Illustrative rule-match score — not a disease probability.</p></div></div>
+      </section>
+
+      <section class="public-page" data-public-page="knowledge">
+        <div class="page-banner compact"><p class="eyebrow">AGRICULTURAL KNOWLEDGE CENTER</p><h1>Useful knowledge for<br><em>better field assessment.</em></h1><p>A place to understand the information APAAS records and the concepts behind its rule-based advisory process.</p></div>
+        <div class="knowledge-grid">
+          <article><span class="feature-icon">♧</span><h3>Crop information</h3><p>Crop types, varieties, growth stages and planting-cycle records.</p><small>REFERENCE TOPIC</small></article>
+          <article><span class="feature-icon">◎</span><h3>Symptoms</h3><p>Observable signs such as leaf discoloration, wilting, spots and stunted growth.</p><small>REFERENCE TOPIC</small></article>
+          <article><span class="feature-icon">◉</span><h3>Growing conditions</h3><p>Soil moisture, humidity, temperature and other relevant measurements.</p><small>REFERENCE TOPIC</small></article>
+          <article><span class="feature-icon">⌕</span><h3>Diagnostic rules</h3><p>Predefined conditions that connect crop observations to possible problems.</p><small>SYSTEM KNOWLEDGE</small></article>
+          <article><span class="feature-icon">✓</span><h3>Recommendations</h3><p>Practical actions linked to identified problems and supported by references.</p><small>ADVISORY CONTENT</small></article>
+          <article><span class="feature-icon">▤</span><h3>Knowledge sources</h3><p>References used by authorized agricultural knowledge contributors.</p><small>DOCUMENTATION</small></article>
+        </div>
+        <p class="knowledge-footnote">Agricultural content in this prototype is illustrative. Production recommendations should be reviewed by qualified agricultural specialists and linked to reliable sources relevant to the region.</p>
+      </section>
+
+      <section class="public-page" data-public-page="contact">
+        <div class="page-banner compact"><p class="eyebrow">CONTACT</p><h1>We welcome your<br><em>questions and feedback.</em></h1><p>Send a message about the APAAS project, its workflow or potential collaboration.</p></div>
+        <div class="contact-layout">
+          <form class="panel contact-form" id="contactForm">
+            <h2>Send us a message</h2><p class="form-intro">Complete the fields below. This prototype demonstrates the form only; it does not send email.</p>
+            <label>Your name <b>*</b><input required name="name" autocomplete="name" placeholder="Enter your name"></label>
+            <label>Email address <b>*</b><input required name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+            <label>Subject<select name="subject"><option>General inquiry</option><option>Project information</option><option>Technical feedback</option><option>Collaboration</option></select></label>
+            <label>Message <b>*</b><textarea required name="message" rows="5" maxlength="1500" placeholder="How can we help?"></textarea></label>
+            <button class="site-cta" type="submit">Submit message →</button><p class="form-message" id="contactMessage" role="status"></p>
+          </form>
+          <aside class="contact-aside"><div class="contact-info"><span class="feature-icon">✉</span><h3>Project inquiries</h3><p>Use the contact form for questions about the APAAS concept, system design and demonstration.</p></div><div class="contact-info"><span class="feature-icon">⌂</span><h3>Project focus</h3><p>Agricultural Problem Analysis and Advisory System</p></div><div class="notice"><b>i</b><p>Official contact details can be added here when a project email address and responsible contact person are confirmed.</p></div></aside>
+        </div>
+      </section>
+
+      <section class="public-page" data-public-page="login">
+        <div class="auth-wrap"><form class="panel auth-card" id="loginForm"><a class="auth-back" href="#home" data-public="home">← Back to website</a><span class="site-brand-mark">♧</span><p class="eyebrow">WELCOME BACK</p><h1>Log in to APAAS</h1><p class="muted">Access your agricultural workspace.</p><label>Email address<input required type="email" placeholder="name@example.com" autocomplete="email"></label><label>Password<input required type="password" placeholder="Enter your password" autocomplete="current-password"></label><button class="site-cta full-width" type="submit">Log in →</button><p class="auth-switch">New to APAAS? <a href="#register" data-public="register">Create an account</a></p><p class="demo-note">Demonstration only: authentication is not connected to the Java backend.</p></form></div>
+      </section>
+
+      <section class="public-page" data-public-page="register">
+        <div class="auth-wrap"><form class="panel auth-card" id="registerForm"><a class="auth-back" href="#home" data-public="home">← Back to website</a><span class="site-brand-mark">♧</span><p class="eyebrow">JOIN APAAS</p><h1>Create your account</h1><p class="muted">Set up access to organize agricultural records.</p><label>Full name<input required placeholder="Your full name" autocomplete="name"></label><label>Email address<input required type="email" placeholder="name@example.com" autocomplete="email"></label><label>Create password<input required type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password"></label><label>Account type<select required><option value="">Choose account type</option><option>Farmer</option><option>Agricultural expert</option></select></label><button class="site-cta full-width" type="submit">Create account →</button><p class="auth-switch">Already registered? <a href="#login" data-public="login">Log in</a></p><p class="demo-note">Demonstration only: registration and account storage are not connected.</p></form></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main"><div><a class="site-brand footer-brand" href="#home" data-public="home"><span class="site-brand-mark">♧</span><span><b>APAAS</b><small>AGRICULTURAL ADVISORY</small></span></a><p>Structured agricultural observations and transparent, rule-based decision support.</p></div>
+        <div><b>Explore</b><a href="#about" data-public="about">About APAAS</a><a href="#how-it-works" data-public="how-it-works">How it works</a><a href="#knowledge" data-public="knowledge">Knowledge center</a></div>
+        <div><b>Get in touch</b><a href="#contact" data-public="contact">Contact</a><button data-open-workspace>Open demo workspace</button></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 APAAS · Agricultural Problem Analysis and Advisory System</span><span>Rule-based agricultural decision support</span></div>
+    </footer>
+  </div>
+
+<div class="layout" id="appLayout">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview"><span class="brand-icon">♧</span><span><b>APAAS</b><small>AGRICULTURAL ADVISORY</small></span></a>
+    <button class="back-to-site" data-back-to-site>← Public website</button>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav>
+      <a class="nav-link active" href="#overview" data-page="overview">▦ <span>Overview</span></a>
+      <a class="nav-link" href="#farms" data-page="farms">⌂ <span>Farms & fields</span></a>
+      <a class="nav-link" href="#crops" data-page="crops">♧ <span>Crops</span></a>
+      <a class="nav-link" href="#observations" data-page="observations">◎ <span>Observations</span></a>
+      <a class="nav-link" href="#diagnosis" data-page="diagnosis">⌕ <span>Diagnosis</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="tip-card"><b>Field note</b><p>Clear observations and measured values help produce more useful rule-based matches.</p></div>
+      <div class="profile"><span class="avatar">AF</span><span><b>APAAS Farmer</b><small>Demo workspace</small></span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div class="crumb">Workspace <span>/</span> <b id="currentPage">Overview</b></div>
+      <span class="demo-label"><i></i> DEMO ENVIRONMENT</span><button class="workspace-exit" data-back-to-site>Exit workspace</button>
+    </header>
+
+    <section class="page active" data-section="overview">
+      <div class="page-heading">
+        <div><p class="eyebrow">YOUR AGRICULTURAL WORKSPACE</p><h1>Overview</h1><p class="muted">Monitor farms, crop cycles and recent field observations.</p></div>
+        <button class="primary" data-go="observations">＋ New observation</button>
+      </div>
+      <div class="notice"><b>i</b><p><strong>Rule-based advisory:</strong> APAAS compares recorded conditions with predefined agricultural rules. Results are possible matches, not confirmed diagnoses.</p></div>
+      <div class="stats">
+        <article class="stat"><span>Registered farms</span><b id="farmCount">02</b><small>In this workspace</small></article>
+        <article class="stat"><span>Active crop cycles</span><b>03</b><small>Currently monitored</small></article>
+        <article class="stat"><span>Observations</span><b id="observationCount">03</b><small>Sample records</small></article>
+        <article class="stat"><span>Completed diagnoses</span><b>03</b><small>Sample results</small></article>
+      </div>
+      <div class="columns">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">AGRICULTURAL LOCATIONS</p><h2>Your farms</h2></div><a href="#farms" data-go="farms">View all →</a></div><div id="farmList"></div></article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">SHORTCUTS</p><h2>Quick actions</h2></div></div>
+          <button class="action" data-go="observations"><span>＋</span><label><b>Record observation</b><small>Capture symptoms and conditions</small></label>→</button>
+          <button class="action" data-go="diagnosis"><span>⌕</span><label><b>Review diagnosis</b><small>Explore possible problem matches</small></label>→</button>
+          <button class="action" data-go="farms"><span>⌂</span><label><b>Manage farms</b><small>Review farms and fields</small></label>→</button>
+        </article>
+      </div>
+      <article class="panel table-panel"><div class="panel-head"><div><p class="eyebrow">FIELD DATA</p><h2>Recent observations</h2></div><a href="#observations" data-go="observations">Record new →</a></div>
+        <div class="table-scroll"><table><thead><tr><th>Crop / field</th><th>Observation</th><th>Date</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+      </article>
+      <footer>APAAS · Agricultural Problem Analysis and Advisory System <span>Rule-based decision support</span></footer>
+    </section>
+
+    <section class="page" data-section="farms">
+      <div class="page-heading"><div><p class="eyebrow">AGRICULTURAL MANAGEMENT</p><h1>Farms & fields</h1><p class="muted">Organize farm locations and cultivated land.</p></div><button class="primary" id="addFarm">＋ Add farm</button></div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">REGISTERED LOCATIONS</p><h2>Your farms</h2></div><span id="farmTotal" class="muted"></span></div><div class="farm-cards" id="farmCards"></div></article>
+    </section>
+
+    <section class="page" data-section="crops">
+      <div class="page-heading"><div><p class="eyebrow">CROP MANAGEMENT</p><h1>Crops & planting cycles</h1><p class="muted">Review the crops currently associated with your fields.</p></div></div>
+      <article class="panel table-panel"><div class="panel-head"><div><p class="eyebrow">ACTIVE RECORDS</p><h2>Planting cycles</h2></div></div>
+        <div class="table-scroll"><table><thead><tr><th>Crop</th><th>Variety</th><th>Field</th><th>Planting date</th><th>Status</th></tr></thead><tbody>
+          <tr><td><b>Tomato</b><small>Solanum lycopersicum</small></td><td>Roma</td><td>Tomato Field A</td><td>01 Oct 2026</td><td><em class="status active">Active</em></td></tr>
+          <tr><td><b>Potato</b><small>Solanum tuberosum</small></td><td>Irish Potato</td><td>Potato Field B</td><td>05 Oct 2026</td><td><em class="status active">Active</em></td></tr>
+          <tr><td><b>Maize</b><small>Zea mays</small></td><td>BH-540</td><td>Maize Field C</td><td>10 Oct 2026</td><td><em class="status active">Active</em></td></tr>
+        </tbody></table></div>
+      </article>
+    </section>
+
+    <section class="page" data-section="observations">
+      <div class="page-heading"><div><p class="eyebrow">FIELD DATA COLLECTION</p><h1>Record an observation</h1><p class="muted">Describe what you see. Leave unknown measurements empty rather than guessing.</p></div></div>
+      <div class="form-layout">
+        <form class="panel form-panel" id="observationForm">
+          <h2>Crop information</h2><p class="form-intro">Select the crop and field being observed.</p>
+          <div class="form-grid">
+            <label>Crop <b>*</b><select id="crop" required><option value="">Choose crop</option><option>Tomato</option><option>Potato</option><option>Maize</option></select></label>
+            <label>Field <b>*</b><select id="field" required><option value="">Choose field</option><option>Tomato Field A</option><option>Potato Field B</option><option>Maize Field C</option></select></label>
+            <label>Growth stage<select id="stage"><option value="">Select stage</option><option>Germination</option><option>Vegetative</option><option>Flowering</option><option>Fruiting</option><option>Maturity</option></select></label>
+            <label>Growth condition<select id="condition"><option value="">Select condition</option><option>Poor</option><option>Slow</option><option>Normal</option><option>Good</option></select></label>
+          </div>
+          <hr><h2>Visible symptoms</h2><p class="form-intro">Select all symptoms actually observed.</p>
+          <div class="checks">
+            <label><input type="checkbox" name="symptom" value="Yellow leaves"> Yellow leaves</label>
+            <label><input type="checkbox" name="symptom" value="Wilting"> Wilting</label>
+            <label><input type="checkbox" name="symptom" value="Leaf spots"> Leaf spots</label>
+            <label><input type="checkbox" name="symptom" value="Stunted growth"> Stunted growth</label>
+          </div>
+          <hr><h2>Environmental measurements</h2><p class="form-intro">Optional values from field instruments or reliable measurements.</p>
+          <div class="form-grid three">
+            <label>Soil moisture (%)<input id="moisture" type="number" min="0" max="100" step=".1" placeholder="e.g. 65"></label>
+            <label>Humidity (%)<input id="humidity" type="number" min="0" max="100" step=".1" placeholder="e.g. 70"></label>
+            <label>Air temperature (°C)<input id="temperature" type="number" min="-20" max="70" step=".1" placeholder="e.g. 25"></label>
+          </div>
+          <label class="full">Additional notes<textarea id="notes" rows="4" maxlength="1000" placeholder="When did symptoms start? Which plant parts are affected?"></textarea></label>
+          <div class="form-bottom"><small><b>*</b> Required fields</small><button class="primary" type="submit">Save observation →</button></div>
+          <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+        <aside class="panel guidance"><span>✳</span><h3>Good observation practices</h3><ul><li>Choose the correct crop and field.</li><li>Record only visible symptoms.</li><li>Use measured values when available.</li><li>Note when symptoms appeared and whether they are spreading.</li></ul><p class="guidance-note">A symptom can have several causes. Treat results as decision support and verify them with field evidence and trusted local advice.</p></aside>
+      </div>
+    </section>
+
+    <section class="page" data-section="diagnosis">
+      <div class="page-heading"><div><p class="eyebrow">RULE-BASED ANALYSIS</p><h1>Diagnosis results</h1><p class="muted">Review possible problems matched against predefined rules.</p></div></div>
+      <div class="notice"><b>i</b><p>Scores shown here are illustrative rule-match scores, not disease probabilities or confirmed diagnoses.</p></div>
+      <article class="panel diagnosis"><div class="panel-head"><div><p class="eyebrow">SAMPLE ANALYSIS</p><h2>Tomato · Tomato Field A</h2><small>Observation recorded 20 December 2026</small></div><em class="status review">Review suggested</em></div>
+        <div class="chips"><span>Yellow leaves</span><span>Slow growth</span><span>Soil moisture: 85%</span><span>Humidity: 82%</span></div>
+        <div class="result"><div class="rank">01</div><div class="result-body"><b>Excessive watering</b><p>High soil moisture and slow growth match the example rule conditions. Check drainage and irrigation history.</p><div class="bar"><i style="width:85%"></i></div></div><strong>85<small>%</small></strong></div>
+        <div class="result"><div class="rank">02</div><div class="result-body"><b>Nitrogen deficiency</b><p>Yellow leaves and slow growth may match. Confirm nutrient status with an appropriate soil test.</p><div class="bar"><i style="width:60%"></i></div></div><strong>60<small>%</small></strong></div>
+        <div class="result"><div class="rank">03</div><div class="result-body"><b>Early blight</b><p>The example observation does not include the leaf-spot symptom required by this rule.</p><div class="bar"><i style="width:25%"></i></div></div><strong>25<small>%</small></strong></div>
+        <div class="recommend"><b>Suggested next steps</b><ul><li>Check soil moisture at several points in the field.</li><li>Inspect roots and drainage before changing irrigation.</li><li>Seek local agronomic advice if symptoms persist.</li></ul></div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="farmModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="panel-head"><div><p class="eyebrow">FARM MANAGEMENT</p><h2 id="modalTitle">Add a farm</h2></div><button id="closeModal" class="close" aria-label="Close">×</button></div>
+  <form id="farmForm"><label>Farm name <b>*</b><input id="farmName" required maxlength="150" placeholder="e.g. Highland Farm"></label><label>Location <b>*</b><input id="farmLocation" required maxlength="255" placeholder="Town, region, country"></label><label>Area (hectares)<input id="farmArea" type="number" min=".01" step=".01" placeholder="e.g. 4.5"></label><div class="form-bottom"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary">Add farm</button></div></form><p class="demo-note">Demo only: this record is not saved to MySQL.</p>
+</section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

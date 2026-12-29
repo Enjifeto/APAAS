@@ -107,3 +107,105 @@ CREATE TABLE IF NOT EXISTS planting_cycles (
     REFERENCES crop_varieties(variety_id, crop_id) ON DELETE RESTRICT,
   CONSTRAINT chk_cycle_dates CHECK (expected_harvest_date IS NULL OR expected_harvest_date >= planting_date)
 ) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS symptoms (
+  symptom_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  symptom_name VARCHAR(120) NOT NULL UNIQUE,
+  description TEXT NULL,
+  affected_plant_part VARCHAR(80) NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS problem_categories (
+  category_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  category_name VARCHAR(100) NOT NULL UNIQUE,
+  description TEXT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS agricultural_problems (
+  problem_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  category_id BIGINT UNSIGNED NOT NULL,
+  problem_name VARCHAR(150) NOT NULL UNIQUE,
+  description TEXT NOT NULL,
+  severity ENUM('LOW','MEDIUM','HIGH','CRITICAL') NOT NULL DEFAULT 'MEDIUM',
+  CONSTRAINT fk_problems_category FOREIGN KEY (category_id) REFERENCES problem_categories(category_id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS crop_problems (
+  crop_id BIGINT UNSIGNED NOT NULL,
+  problem_id BIGINT UNSIGNED NOT NULL,
+  PRIMARY KEY (crop_id, problem_id),
+  CONSTRAINT fk_crop_problems_crop FOREIGN KEY (crop_id) REFERENCES crops(crop_id) ON DELETE CASCADE,
+  CONSTRAINT fk_crop_problems_problem FOREIGN KEY (problem_id) REFERENCES agricultural_problems(problem_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS problem_symptoms (
+  problem_id BIGINT UNSIGNED NOT NULL,
+  symptom_id BIGINT UNSIGNED NOT NULL,
+  PRIMARY KEY (problem_id, symptom_id),
+  CONSTRAINT fk_problem_symptoms_problem FOREIGN KEY (problem_id) REFERENCES agricultural_problems(problem_id) ON DELETE CASCADE,
+  CONSTRAINT fk_problem_symptoms_symptom FOREIGN KEY (symptom_id) REFERENCES symptoms(symptom_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- C. OBSERVATIONS AND MEASUREMENTS
+CREATE TABLE IF NOT EXISTS observations (
+  observation_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  planting_cycle_id BIGINT UNSIGNED NOT NULL,
+  recorded_by BIGINT UNSIGNED NOT NULL,
+  observation_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  growth_stage VARCHAR(80) NULL,
+  growth_condition ENUM('POOR','SLOW','NORMAL','GOOD') NULL,
+  notes TEXT NULL,
+  CONSTRAINT fk_observations_cycle FOREIGN KEY (planting_cycle_id) REFERENCES planting_cycles(planting_cycle_id) ON DELETE RESTRICT,
+  CONSTRAINT fk_observations_user FOREIGN KEY (recorded_by) REFERENCES users(user_id) ON DELETE RESTRICT,
+  INDEX idx_observations_cycle_date (planting_cycle_id, observation_date)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS observation_symptoms (
+  observation_id BIGINT UNSIGNED NOT NULL,
+  symptom_id BIGINT UNSIGNED NOT NULL,
+  severity ENUM('MILD','MODERATE','SEVERE') NOT NULL DEFAULT 'MODERATE',
+  PRIMARY KEY (observation_id, symptom_id),
+  CONSTRAINT fk_obs_symptoms_observation FOREIGN KEY (observation_id) REFERENCES observations(observation_id) ON DELETE CASCADE,
+  CONSTRAINT fk_obs_symptoms_symptom FOREIGN KEY (symptom_id) REFERENCES symptoms(symptom_id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS measurement_types (
+  measurement_type_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  measurement_name VARCHAR(100) NOT NULL UNIQUE,
+  standard_unit VARCHAR(30) NOT NULL,
+  description VARCHAR(255) NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS environmental_measurements (
+  environmental_measurement_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  observation_id BIGINT UNSIGNED NOT NULL,
+  measurement_type_id BIGINT UNSIGNED NOT NULL,
+  measurement_value DECIMAL(12,3) NOT NULL,
+  unit VARCHAR(30) NOT NULL,
+  measured_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_env_measurement_observation FOREIGN KEY (observation_id) REFERENCES observations(observation_id) ON DELETE CASCADE,
+  CONSTRAINT fk_env_measurement_type FOREIGN KEY (measurement_type_id) REFERENCES measurement_types(measurement_type_id) ON DELETE RESTRICT,
+  INDEX idx_env_observation_type (observation_id, measurement_type_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS soil_samples (
+  soil_sample_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  field_id BIGINT UNSIGNED NOT NULL,
+  collected_by BIGINT UNSIGNED NOT NULL,
+  collection_date DATE NOT NULL,
+  soil_ph DECIMAL(4,2) NULL,
+  notes TEXT NULL,
+  CONSTRAINT fk_soil_samples_field FOREIGN KEY (field_id) REFERENCES fields(field_id) ON DELETE RESTRICT,
+  CONSTRAINT fk_soil_samples_user FOREIGN KEY (collected_by) REFERENCES users(user_id) ON DELETE RESTRICT,
+  CONSTRAINT chk_soil_ph CHECK (soil_ph IS NULL OR (soil_ph >= 0 AND soil_ph <= 14))
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS soil_sample_measurements (
+  soil_measurement_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  soil_sample_id BIGINT UNSIGNED NOT NULL,
+  measurement_type_id BIGINT UNSIGNED NOT NULL,
+  measurement_value DECIMAL(12,3) NOT NULL,
+  unit VARCHAR(30) NOT NULL,
+  CONSTRAINT fk_soil_measurement_sample FOREIGN KEY (soil_sample_id) REFERENCES soil_samples(soil_sample_id) ON DELETE CASCADE,
+  CONSTRAINT fk_soil_measurement_type FOREIGN KEY (measurement_type_id) REFERENCES measurement_types(measurement_type_id) ON DELETE RESTRICT,
+  UNIQUE KEY uq_soil_sample_measurement (soil_sample_id, measurement_type_id)
+) ENGINE=InnoDB;

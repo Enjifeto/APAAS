@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Management | APAAS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="../dashboard/overview.html" class="logo">APAAS</a>
+            <p class="sidebar-label">ADMINISTRATION</p>
+            <nav>
+                <a href="users.html">Users</a>
+                <a class="active" href="roles.html">Roles</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Role Management</h1>
+                    <p>Manage system roles and access responsibilities.</p>
+                </div>
+            </header>
+
+            <section class="page">
+                <section class="content-card">
+                    <h2>Create Role</h2>
+
+                    <form id="roleForm">
+                        <label for="roleName">Role Name</label>
+                        <input type="text" id="roleName" required>
+
+                        <label for="roleDescription">Description</label>
+                        <textarea id="roleDescription" rows="4"></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            Save Role
+                        </button>
+                    </form>
+
+                    <p id="roleStatus" role="status"></p>
+                </section>
+
+                <section class="content-card">
+                    <h2>Available Roles</h2>
+                    <div id="roleList">
+                        <p>No roles loaded.</p>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

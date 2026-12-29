@@ -1,0 +1,400 @@
+/*
+=========================================================
+File: frontend/css/style.css
+Project: APAAS
+Purpose: Global styles and reusable design components
+=========================================================
+*/
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+
+/* =====================================================
+   1. DESIGN VARIABLES
+===================================================== */
+
+:root {
+    --primary: #173F35;
+    --primary-light: #477B57;
+    --primary-soft: #EAF1E9;
+
+    --secondary: #A6C48A;
+
+    --background: #F6F8F4;
+    --surface: #FFFFFF;
+
+    --text-primary: #26382F;
+    --text-secondary: #718078;
+    --text-light: #9BA69F;
+
+    --border: #E3EAE2;
+
+    --success: #3B8055;
+    --warning: #D69B38;
+    --danger: #C85A50;
+    --info: #5688A5;
+
+    --shadow-sm: 0 2px 8px rgba(23, 63, 53, 0.05);
+    --shadow-md: 0 8px 24px rgba(23, 63, 53, 0.08);
+    --shadow-lg: 0 16px 40px rgba(23, 63, 53, 0.12);
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    --transition: all 0.25s ease;
+
+    --font-heading: 'Manrope', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+}
+
+
+/* =====================================================
+   2. GLOBAL RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.55rem;
+}
+
+h3 {
+    font-size: 1.15rem;
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+a {
+    color: var(--primary-light);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* =====================================================
+   3. COMMON CONTAINER
+===================================================== */
+
+.container {
+    width: min(1160px, 92%);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 12px 0;
+}
+
+.section-heading p {
+    margin-top: 10px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary-light);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+
+/* =====================================================
+   4. BUTTONS
+===================================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 22px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-weight: 700;
+    font-size: 0.9rem;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    color: var(--surface);
+    background: var(--primary);
+}
+
+.btn-primary:hover {
+    color: var(--surface);
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    color: var(--primary);
+    background: transparent;
+    border-color: var(--border);
+}
+
+.btn-outline:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary-light);
+}
+
+.btn-secondary {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.btn-secondary:hover {
+    background: var(--secondary);
+}
+
+.full-width {
+    width: 100%;
+}
+
+
+/* =====================================================
+   5. CARDS
+===================================================== */
+
+.content-card,
+.feature-card,
+.stat-card,
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.content-card {
+    padding: 26px;
+    margin-bottom: 24px;
+}
+
+.content-card h2 {
+    margin-bottom: 18px;
+}
+
+.feature-card {
+    padding: 28px;
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   6. GRID LAYOUTS
+===================================================== */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+
+/* =====================================================
+   7. TABLES
+===================================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+}
+
+thead {
+    background: var(--primary-soft);
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+td {
+    color: var(--text-secondary);
+}
+
+tbody tr:hover {
+    background: #FAFCF9;
+}
+
+
+/* =====================================================
+   8. BADGES
+===================================================== */
+
+.badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.badge-success {
+    color: var(--success);
+    background: #E9F4EB;
+}
+
+.badge-warning {
+    color: #986B19;
+    background: #FFF4DC;
+}
+
+.badge-danger {
+    color: var(--danger);
+    background: #FCEBE9;
+}
+
+
+/* =====================================================
+   9. STATUS MESSAGES
+===================================================== */
+
+[role="status"] {
+    margin-top: 12px;
+    font-size: 0.9rem;
+}
+
+[data-type="success"] {
+    color: var(--success);
+}
+
+[data-type="error"] {
+    color: var(--danger);
+}
+
+[data-type="info"] {
+    color: var(--info);
+}
+
+
+/* =====================================================
+   10. FOOTER
+===================================================== */
+
+.site-footer {
+    padding: 25px;
+    text-align: center;
+    background: var(--primary);
+}
+
+.site-footer p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+}
+
+
+/* =====================================================
+   11. ACCESSIBILITY
+===================================================== */
+
+:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+::selection {
+    color: white;
+    background: var(--primary-light);
+}

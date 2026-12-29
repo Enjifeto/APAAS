@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | APAAS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <main class="auth-wrap">
+        <section class="auth-card">
+            <a href="../public/index.html" class="logo">APAAS</a>
+
+            <h1>Welcome Back</h1>
+            <p>Sign in to access your agricultural workspace.</p>
+
+            <form id="loginForm">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit" class="btn btn-primary full-width">
+                    Login
+                </button>
+
+                <p id="loginStatus" role="status"></p>
+            </form>
+
+            <p>
+                Don't have an account?
+                <a href="register.html">Create an account</a>
+            </p>
+
+            <a href="../public/index.html">Back to website</a>
+        </section>
+    </main>
+
+    <script src="../js/auth.js"></script>
+</body>
+
+</html>

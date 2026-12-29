@@ -1,0 +1,301 @@
+/*
+=========================================================
+File: frontend/css/responsive.css
+Project: APAAS
+Purpose: Responsive design for all screen sizes
+=========================================================
+*/
+
+
+/* =====================================================
+   1. TABLETS AND SMALL LAPTOPS
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-grid,
+    .knowledge-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .site-nav {
+        gap: 15px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+    }
+}
+
+
+/* =====================================================
+   2. TABLETS
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .site-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .site-nav {
+        gap: 12px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 70px 6%;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 190px;
+        padding: 25px 14px;
+    }
+
+    .main {
+        width: calc(100% - 190px);
+        margin-left: 190px;
+    }
+
+    .page {
+        padding: 22px;
+    }
+}
+
+
+/* =====================================================
+   3. MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 650px) {
+
+    /* PUBLIC HEADER */
+
+    .site-header {
+        position: relative;
+
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .site-nav {
+        display: none;
+
+        grid-column: 1 / -1;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    .site-nav.open {
+        display: flex;
+    }
+
+    .site-nav a {
+        padding: 12px 5px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .header-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 480px;
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+
+    /* PAGE SECTIONS */
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .page-banner {
+        padding: 65px 6%;
+    }
+
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+
+    .feature-grid,
+    .knowledge-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* DASHBOARD */
+
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+        height: auto;
+
+        padding: 18px;
+    }
+
+    .sidebar .logo {
+        margin-bottom: 18px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar nav a {
+        padding: 8px 10px;
+        font-size: 0.78rem;
+    }
+
+    .sidebar-bottom {
+        display: block;
+        margin-top: 15px;
+    }
+
+    .main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 20px;
+    }
+
+    .topbar h1 {
+        font-size: 1.25rem;
+    }
+
+    .page {
+        padding: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card h2 {
+        font-size: 1.5rem;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* FORMS */
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-wrap {
+        padding: 18px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+
+    /* TABLES */
+
+    th,
+    td {
+        padding: 11px;
+        font-size: 0.8rem;
+    }
+
+}
+
+
+/* =====================================================
+   4. VERY SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        font-size: 0.82rem;
+    }
+
+    .auth-card {
+        padding: 20px;
+    }
+
+}

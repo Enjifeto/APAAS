@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnosis | APAAS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="overview.html" class="logo">APAAS</a>
+            <p class="sidebar-label">WORKSPACE</p>
+            <nav>
+                <a href="overview.html">Dashboard</a>
+                <a href="farms.html">Farms</a>
+                <a href="crops.html">Crops</a>
+                <a href="observations.html">Observations</a>
+                <a class="active" href="diagnosis.html">Diagnosis</a>
+                <a href="recommendations.html">Recommendations</a>
+            </nav>
+            <a class="sidebar-bottom" href="../public/index.html">Back to Website</a>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Diagnosis Results</h1>
+                    <p>Review possible problems identified by the rule engine.</p>
+                </div>
+            </header>
+
+            <section class="page">
+                <section class="content-card">
+                    <h2>Analyze an Observation</h2>
+                    <p>Select an observation to evaluate against the stored rules.</p>
+
+                    <form id="diagnosisForm">
+                        <label for="observationSelect">Observation</label>
+                        <select id="observationSelect" name="observationId" required>
+                            <option value="">Select an observation</option>
+                        </select>
+
+                        <button type="submit" class="btn btn-primary">
+                            Run Analysis
+                        </button>
+                    </form>
+
+                    <p id="diagnosisStatus" role="status"></p>
+                </section>
+
+                <section class="content-card">
+                    <h2>Possible Problems</h2>
+                    <p>
+                        Match scores describe how closely the observation matches
+                        the stored diagnostic rules. They are not probabilities.
+                    </p>
+
+                    <div id="diagnosisResults">
+                        <p>No diagnosis results available yet.</p>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/diagnosis.js"></script>
+</body>
+
+</html>

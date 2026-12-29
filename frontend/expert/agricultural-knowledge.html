@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Knowledge | APAAS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="../dashboard/overview.html" class="logo">APAAS</a>
+            <p class="sidebar-label">EXPERT WORKSPACE</p>
+            <nav>
+                <a href="agricultural-knowledge.html">Agricultural Knowledge</a>
+                <a href="diagnostic-rules.html">Diagnostic Rules</a>
+                <a href="knowledge-sources.html">Knowledge Sources</a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Agricultural Knowledge</h1>
+                    <p>Manage agricultural problems and their descriptions.</p>
+                </div>
+            </header>
+
+            <section class="page">
+                <section class="content-card">
+                    <h2>Add Agricultural Problem</h2>
+
+                    <form id="problemForm">
+                        <label for="problemName">Problem Name</label>
+                        <input type="text" id="problemName" required>
+
+                        <label for="problemCategory">Category</label>
+                        <input type="text" id="problemCategory" required>
+
+                        <label for="problemDescription">Description</label>
+                        <textarea id="problemDescription" rows="5" required></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            Save Problem
+                        </button>
+                    </form>
+
+                    <p id="problemStatus" role="status"></p>
+                </section>
+
+                <section class="content-card">
+                    <h2>Stored Agricultural Problems</h2>
+                    <div id="problemList">
+                        <p>No records loaded.</p>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
